@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BirFilmDaha'da filmleri keşfet, dünya dizi kataloğunda ara, vizyon tarihlerini ve yayın platformlarını takip et."
+    />
+    <meta name="theme-color" content="#100e12" />
+    <title>BirFilmDaha — Film dünyasını keşfet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="auth-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="BirFilmDaha ana sayfa">
+        <img class="brand-logo" src="birfilmdaha-logo.jpeg" alt="" />
+        <span>BirFilmDaha<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a class="nav-link active" href="#kesfet">Keşfet</a>
+        <a class="nav-link" href="#diziler">Diziler</a>
+        <a class="nav-link" href="#vizyon">Vizyon takvimi</a>
+        <a class="nav-link" href="#platformlar">Platformlar</a>
+        <a class="nav-link" href="#sohbet">Sohbet</a>
+      </nav>
+      <a class="header-cta" href="#hesap">Üye ol <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="kesfet">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span> Film dünyası, tek perdede</span>
+          <h1>Bir sonraki<br />favorin <span>başlasın.</span></h1>
+          <p>Yeni filmleri keşfet, vizyon tarihlerini yakala ve nerede izleyebileceğini öğren.</p>
+          <a class="primary-button" href="#filmler">Filmleri keşfet <span aria-hidden="true">↓</span></a>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✦</span>
+            <span>Sinema ve yayın dünyasından seçtiklerimiz</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Sağdan sola kayan film afişleri" role="img">
+          <div class="hero-reel-stamp" aria-hidden="true">
+            <span>AFİŞ SEÇKİSİ</span>
+            <strong>01 — 12</strong>
+          </div>
+          <div class="hero-film-marquee">
+            <div class="hero-film-track" id="hero-film-track"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="release-strip" aria-label="Film bilgileri">
+        <div><span class="strip-number">01</span><span>Yapım yılı</span></div>
+        <span class="strip-divider" aria-hidden="true"></span>
+        <div><span class="strip-number">02</span><span>Vizyon tarihleri</span></div>
+        <span class="strip-divider" aria-hidden="true"></span>
+        <div><span class="strip-number">03</span><span>Yayın platformları</span></div>
+        <span class="strip-side-note">Aradığın film bilgisi burada.</span>
+      </section>
+
+      <section class="recommendation-section" id="oneriler">
+        <div class="section-wrap">
+          <div class="recommendation-heading">
+            <div>
+              <span class="eyebrow section-eyebrow">SANA ÖZEL SEÇKİ</span>
+              <h2>Bugünün önerileri<span>.</span></h2>
+            </div>
+            <button class="recommendation-refresh" id="recommendation-refresh" type="button">Yeni öneriler <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="recommendation-filters" aria-label="Önerileri filtrele">
+            <label>
+              <span>Tür</span>
+              <select id="recommendation-genre">
+                <option value="all">Tümü</option>
+                <option value="bilim-kurgu">Bilim kurgu</option>
+                <option value="dram">Dram</option>
+                <option value="aksiyon">Aksiyon</option>
+                <option value="animasyon">Animasyon</option>
+                <option value="komedi">Komedi</option>
+                <option value="gerilim">Gerilim</option>
+                <option value="fantastik">Fantastik</option>
+                <option value="romantik">Romantik</option>
+                <option value="suç">Suç</option>
+                <option value="korku">Korku</option>
+              </select>
+            </label>
+            <label>
+              <span>Platform</span>
+              <select id="recommendation-platform"><option value="all">Tümü</option></select>
+            </label>
+            <label>
+              <span>En az puan</span>
+              <select id="recommendation-rating">
+                <option value="0">Tümü</option>
+                <option value="7">7.0+</option>
+                <option value="7.5">7.5+</option>
+                <option value="8">8.0+</option>
+                <option value="8.5">8.5+</option>
+              </select>
+            </label>
+            <label>
+              <span>Sıralama</span>
+              <select id="recommendation-sort">
+                <option value="recommended">Önerilen</option>
+                <option value="rating-desc">En yüksek puan</option>
+                <option value="rating-asc">En düşük puan</option>
+                <option value="newest">En yeni</option>
+              </select>
+            </label>
+          </div>
+          <div class="recommendation-grid" id="recommendation-grid"></div>
+        </div>
+      </section>
+
+      <div class="catalog-pair section-wrap">
+      <section class="movies-section" id="filmler">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow section-eyebrow">İZLEME LİSTENİ OLUŞTUR</span>
+            <h2>Şimdi keşfet<span>.</span></h2>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Film ara</span>
+            <input id="movie-search" type="search" placeholder="Film adı ara..." autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Film türüne göre filtrele">
+          <button class="filter-button selected" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+          <button class="filter-button" type="button" data-filter="bilim-kurgu" aria-pressed="false">Bilim kurgu</button>
+          <button class="filter-button" type="button" data-filter="dram" aria-pressed="false">Dram</button>
+          <button class="filter-button" type="button" data-filter="aksiyon" aria-pressed="false">Aksiyon</button>
+          <button class="filter-button" type="button" data-filter="animasyon" aria-pressed="false">Animasyon</button>
+          <button class="filter-button" type="button" data-filter="komedi" aria-pressed="false">Komedi</button>
+          <button class="filter-button" type="button" data-filter="gerilim" aria-pressed="false">Gerilim</button>
+          <button class="filter-button" type="button" data-filter="fantastik" aria-pressed="false">Fantastik</button>
+          <button class="filter-button" type="button" data-filter="romantik" aria-pressed="false">Romantik</button>
+          <button class="filter-button" type="button" data-filter="suç" aria-pressed="false">Suç</button>
+          <button class="filter-button" type="button" data-filter="korku" aria-pressed="false">Korku</button>
+          <span class="results-count" id="results-count" aria-live="polite"></span>
+        </div>
+        <div class="advanced-filter-row" aria-label="Gelişmiş film filtreleri">
+          <label>
+            <span>Yayın yılı</span>
+            <select id="year-filter">
+              <option value="all">Tümü</option>
+              <option value="2020">2020+</option>
+              <option value="2010">2010+</option>
+              <option value="2000">2000+</option>
+              <option value="1990">1990+</option>
+            </select>
+          </label>
+          <label>
+            <span>En az puan</span>
+            <select id="rating-filter">
+              <option value="0">Tümü</option>
+              <option value="8.5">8.5+</option>
+              <option value="8">8.0+</option>
+              <option value="7.5">7.5+</option>
+            </select>
+          </label>
+          <label>
+            <span>Platform</span>
+            <select id="platform-filter">
+              <option value="all">Tümü</option>
+              <option value="Netflix">Netflix</option>
+              <option value="Prime Video">Prime Video</option>
+              <option value="Disney+">Disney+</option>
+              <option value="Max">Max</option>
+              <option value="MUBI">MUBI</option>
+            </select>
+          </label>
+          <label>
+            <span>Sıralama</span>
+            <select id="sort-filter">
+              <option value="featured">Önerilen</option>
+              <option value="rating">Puana göre</option>
+              <option value="newest">En yeni</option>
+              <option value="oldest">En eski</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="movie-grid" id="movie-grid"></div>
+        <div class="load-more-wrap">
+          <button class="load-more-button" id="load-more" type="button" aria-controls="movie-grid">Daha fazla film göster <span aria-hidden="true">↓</span></button>
+          <button class="load-more-button load-less-button" id="load-less" type="button" aria-controls="movie-grid" hidden>Daha az göster <span aria-hidden="true">↑</span></button>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>Aramana uygun bir film bulamadık. Başka bir şey dene.</p>
+        <details class="movie-attribution">
+          <summary>Kaynaklar ve lisans</summary>
+          <p>Film açıklamaları BirFilmDaha tarafından hazırlanmıştır. Afiş görselleri ve vizyon verileri <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)</a> üzerinden sunulur. BirFilmDaha, TMDB tarafından desteklenmez veya onaylanmaz.</p>
+        </details>
+      </section>
+
+      <section class="series-section" id="diziler">
+        <div class="section-heading series-heading">
+          <div>
+            <span class="eyebrow section-eyebrow">DİZİ LİSTENİ OLUŞTUR</span>
+            <h2>Dizileri keşfet<span>.</span></h2>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Dizi ara</span>
+            <input id="series-search" type="search" placeholder="Dizi adı ara..." autocomplete="off" />
+          </label>
+        </div>
+        <div class="filter-row series-filter-row" id="series-filter-row" role="group" aria-label="Dizi türüne göre filtrele">
+          <span class="results-count series-status" id="series-status" role="status" aria-live="polite">Dizi kataloğu yükleniyor...</span>
+        </div>
+        <div class="advanced-filter-row series-advanced-filter-row" aria-label="Gelişmiş dizi filtreleri">
+          <label>
+            <span>Yayın yılı</span>
+            <select id="series-year-filter">
+              <option value="all">Tümü</option>
+              <option value="2020">2020+</option>
+              <option value="2010">2010+</option>
+              <option value="2000">2000+</option>
+              <option value="1990">1990+</option>
+            </select>
+          </label>
+          <label>
+            <span>En az puan</span>
+            <select id="series-rating-filter">
+              <option value="0">Tümü</option>
+              <option value="8.5">8.5+</option>
+              <option value="8">8.0+</option>
+              <option value="7.5">7.5+</option>
+            </select>
+          </label>
+          <label>
+            <span>Platform</span>
+            <select id="series-platform-filter">
+              <option value="all">Tümü</option>
+            </select>
+          </label>
+          <label>
+            <span>Sıralama</span>
+            <select id="series-sort-filter">
+              <option value="featured">Önerilen</option>
+              <option value="rating">Puana göre</option>
+              <option value="newest">En yeni</option>
+              <option value="oldest">En eski</option>
+            </select>
+          </label>
+        </div>
+        <div class="series-grid" id="series-grid"></div>
+        <div class="series-load-more-wrap">
+          <button class="load-more-button series-load-more" id="series-load-more" type="button" hidden>Daha fazla dizi göster <span aria-hidden="true">↓</span></button>
+          <button class="load-more-button series-load-less" id="series-load-less" type="button" hidden>Daha az göster <span aria-hidden="true">↑</span></button>
+        </div>
+        <p class="empty-state" id="series-empty-state" hidden>Aramana uygun bir dizi bulamadık.</p>
+        <details class="series-attribution">
+          <summary>Kaynaklar ve lisans</summary>
+          <p>Dizi bilgileri ve afişleri <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a> kataloğundan alınır, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA</a> lisansıyla sunulur.</p>
+        </details>
+      </section>
+      </div>
+
+      <section class="upcoming-section" id="vizyon">
+        <div class="section-wrap upcoming-inner">
+          <div class="upcoming-heading">
+            <div>
+              <span class="eyebrow section-eyebrow">TAKVİMİNDE YER AÇ</span>
+              <h2>Yakında vizyonda<span>.</span></h2>
+              <p>Türkiye'de vizyona girecek filmleri takip et; en çok ilgi görenler önce listelensin.</p>
+            </div>
+            <span class="calendar-badge"><span aria-hidden="true">◷</span> <span id="upcoming-count">Yaklaşanlar</span></span>
+          </div>
+          <div class="upcoming-filters" aria-label="Vizyon takvimini filtrele">
+            <label>
+              <span>Bu tarihten itibaren</span>
+              <input id="upcoming-date-filter" type="date" />
+            </label>
+            <label>
+              <span>Tür</span>
+              <select id="upcoming-genre-filter"><option value="all">Tümü</option></select>
+            </label>
+            <label>
+              <span>Platform</span>
+              <select id="upcoming-platform-filter"><option value="all">Tümü</option></select>
+            </label>
+            <label>
+              <span>Sıralama</span>
+              <select id="upcoming-sort-filter">
+                <option value="popular">En çok beklenen</option>
+                <option value="date">En yakın vizyon</option>
+              </select>
+            </label>
+          </div>
+          <p class="schedule-note upcoming-status" id="upcoming-status" role="status" aria-live="polite">Güncel vizyon takvimi yükleniyor...</p>
+          <div class="upcoming-list" id="upcoming-list"></div>
+          <p class="empty-state upcoming-empty-state" id="upcoming-empty-state" hidden>Bu seçimlere uygun vizyon filmi bulunamadı.</p>
+          <p class="schedule-note">Vizyon ve platform tarihleri değişiklik gösterebilir. Yayın bilgilerini izlemeden önce ilgili platformdan kontrol et.</p>
+        </div>
+      </section>
+
+      <section class="chat-section" id="sohbet">
+        <div class="section-wrap">
+          <div class="chat-section-heading">
+            <div>
+              <span class="eyebrow section-eyebrow">SİNEMA MUHABBETİ</span>
+              <h2>İzledin mi? <span>Konuşalım.</span></h2>
+              <p>Bir film seç, yorumunu bırak ve sahneleri yeniden yaşa.</p>
+            </div>
+            <span class="chat-storage-status" id="chat-storage-status">Mesajlar bu cihazda saklanır</span>
+          </div>
+
+          <form class="chat-film-picker" id="chat-film-picker">
+            <label class="chat-film-picker-field" for="chat-film-title">
+              <span>Konuşacağın filmi seç</span>
+              <input id="chat-film-title" type="search" list="chat-film-options" placeholder="Film adı yaz..." autocomplete="off" required />
+              <datalist id="chat-film-options"></datalist>
+            </label>
+            <button class="chat-send-button" type="submit">Odaya katıl <span aria-hidden="true">↗</span></button>
+            <p class="chat-film-picker-status" id="chat-film-picker-status" aria-live="polite"></p>
+          </form>
+
+          <div class="chat-layout">
+            <nav class="chat-rooms" id="chat-rooms" aria-label="Sohbet odaları"></nav>
+            <div class="chat-main">
+              <div class="chat-room-heading">
+                <div>
+                  <span class="eyebrow section-eyebrow">ŞU AN KONUŞULAN</span>
+                  <h3 id="chat-room-title">Genel sohbet</h3>
+                </div>
+                <span class="chat-message-count" id="chat-message-count" aria-live="polite">0 mesaj</span>
+              </div>
+              <ol class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></ol>
+              <form class="chat-composer" id="chat-form">
+                <label class="chat-name-field">
+                  <span class="visually-hidden">Görünen adın</span>
+                  <input id="chat-name" type="text" placeholder="Görünen adın" maxlength="24" autocomplete="nickname" required />
+                </label>
+                <label class="chat-message-field">
+                  <span class="visually-hidden">Mesajın</span>
+                  <textarea id="chat-input" rows="2" maxlength="500" placeholder="Filmi konuşmaya başla..." required></textarea>
+                </label>
+                <div class="chat-composer-bottom">
+                  <div class="chat-composer-options">
+                    <label class="spoiler-toggle"><input id="chat-spoiler" type="checkbox" /><span>Spoiler içeriyor</span></label>
+                    <span class="chat-char-count" id="chat-char-count" aria-live="polite">0 / 500</span>
+                  </div>
+                  <button class="chat-send-button" type="submit"><span aria-hidden="true">↗</span> Gönder</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <p class="chat-privacy-note" id="chat-privacy-note">Bu sohbet şu an yalnızca bu tarayıcıda görünür; Supabase yapılandırıldığında gerçek zamanlı paylaşılır.</p>
+        </div>
+      </section>
+
+      <section class="platform-section section-wrap" id="platformlar">
+        <div class="platform-copy">
+          <span class="eyebrow section-eyebrow">NEREDEN İZLENİR?</span>
+          <h2>Filmin, platformun,<br /><span>keyfin.</span></h2>
+          <p>Türkiye'de öne çıkan yerli ve uluslararası yayın servislerini keşfet; içerik türlerine göre sana uygun kataloğu incele.</p>
+          <div class="platform-summary" aria-label="Platform bilgileri">
+            <div><strong>10</strong><span>Popüler platform</span></div>
+            <div><strong>4</strong><span>İçerik kategorisi</span></div>
+          </div>
+        </div>
+        <div class="platform-cards" aria-label="Yayın platformları">
+          <a class="platform-card platform-netflix" href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer" aria-label="Netflix'i yeni sekmede aç">
+            <span class="platform-symbol">N</span>
+            <span class="platform-info">
+              <strong>Netflix</strong>
+              <small>Film · Dizi · Yerli yapım</small>
+              <span class="platform-tags"><em>Popüler</em><em>Yeni sezonlar</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-prime" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer" aria-label="Prime Video'yu yeni sekmede aç">
+            <span class="platform-symbol">p</span>
+            <span class="platform-info">
+              <strong>Prime Video</strong>
+              <small>Sinemasal · Dizi · Kiralama</small>
+              <span class="platform-tags"><em>Öne çıkanlar</em><em>X-Ray</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-disney" href="https://www.disneyplus.com/" target="_blank" rel="noopener noreferrer" aria-label="Disney+'ı yeni sekmede aç">
+            <span class="platform-symbol">✦</span>
+            <span class="platform-info">
+              <strong>Disney+</strong>
+              <small>Marvel · Pixar · Disney</small>
+              <span class="platform-tags"><em>Aile</em><em>Yayın grubu</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-max" href="https://www.max.com/" target="_blank" rel="noopener noreferrer" aria-label="Max'i yeni sekmede aç">
+            <span class="platform-symbol">m</span>
+            <span class="platform-info">
+              <strong>Max</strong>
+              <small>Oscar · HBO · Belgesel</small>
+              <span class="platform-tags"><em>Prestij</em><em>HBO</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-mubi" href="https://mubi.com/" target="_blank" rel="noopener noreferrer" aria-label="MUBI'yi yeni sekmede aç">
+            <span class="platform-symbol">M</span>
+            <span class="platform-info">
+              <strong>MUBI</strong>
+              <small>Bağımsız · Sanat · Klasik</small>
+              <span class="platform-tags"><em>Sinemasever</em><em>Seçki</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-apple" href="https://tv.apple.com/" target="_blank" rel="noopener noreferrer" aria-label="Apple TV'yi yeni sekmede aç">
+            <span class="platform-symbol">A</span>
+            <span class="platform-info">
+              <strong>Apple TV</strong>
+              <small>Özgün · 4K · Kiralama</small>
+              <span class="platform-tags"><em>Apple Original</em><em>4K</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-gain" href="https://www.gain.tv/" target="_blank" rel="noopener noreferrer" aria-label="GAİN'i yeni sekmede aç">
+            <span class="platform-symbol">G</span>
+            <span class="platform-info">
+              <strong>GAİN</strong>
+              <small>Yerli dizi · Film · Belgesel</small>
+              <span class="platform-tags"><em>Yerli yapım</em><em>Belgesel</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-tabii" href="https://www.tabii.com/" target="_blank" rel="noopener noreferrer" aria-label="tabii'yi yeni sekmede aç">
+            <span class="platform-symbol">t</span>
+            <span class="platform-info">
+              <strong>tabii</strong>
+              <small>TRT yapımları · Dizi · Film</small>
+              <span class="platform-tags"><em>Yerli yapım</em><em>Aile</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-exxen" href="https://www.exxen.com/tr" target="_blank" rel="noopener noreferrer" aria-label="Exxen'i yeni sekmede aç">
+            <span class="platform-symbol">ex</span>
+            <span class="platform-info">
+              <strong>Exxen</strong>
+              <small>Yerli yapım · Komedi · Reality</small>
+              <span class="platform-tags"><em>Yerli içerik</em><em>Eğlence</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+          <a class="platform-card platform-tod" href="https://www.todtv.com.tr/" target="_blank" rel="noopener noreferrer" aria-label="TOD'u yeni sekmede aç">
+            <span class="platform-symbol">T</span>
+            <span class="platform-info">
+              <strong>TOD</strong>
+              <small>Spor · Dizi · Film</small>
+              <span class="platform-tags"><em>Canlı spor</em><em>Yayın</em></span>
+            </span>
+            <span class="platform-arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="account-section" id="hesap" aria-labelledby="account-title">
+        <div class="section-wrap">
+          <div class="account-heading">
+            <div>
+              <span class="eyebrow section-eyebrow">BIRFILMDAHA ÜYELİĞİ</span>
+              <h2 id="account-title">Hesabını oluştur<span>.</span></h2>
+            </div>
+            <p>Üyeliğinle BirFilmDaha'ya giriş yap.</p>
+          </div>
+
+          <div class="account-panel">
+            <div class="account-auth-tabs" id="account-auth-tabs" role="tablist" aria-label="Hesap işlemi">
+              <button class="account-tab selected" id="account-signup-tab" type="button" role="tab" aria-selected="true" aria-controls="account-signup-form" data-auth-mode="signup">Üye ol</button>
+              <button class="account-tab" id="account-login-tab" type="button" role="tab" aria-selected="false" aria-controls="account-login-form" data-auth-mode="login">Giriş yap</button>
+            </div>
+            <p class="account-message" id="account-message" role="status" aria-live="polite">Üyelik bağlantısı hazırlanıyor...</p>
+
+            <div id="account-signed-out">
+              <form class="account-form" id="account-signup-form" role="tabpanel" aria-labelledby="account-signup-tab">
+                <label class="account-field" for="account-signup-email">
+                  <span>E-posta</span>
+                  <input id="account-signup-email" type="email" autocomplete="email" required />
+                </label>
+                <label class="account-field" for="account-signup-password">
+                  <span>Şifre</span>
+                  <input id="account-signup-password" type="password" autocomplete="new-password" minlength="8" required />
+                </label>
+                <label class="account-field" for="account-confirm-password">
+                  <span>Şifreyi doğrula</span>
+                  <input id="account-confirm-password" type="password" autocomplete="new-password" minlength="8" required />
+                </label>
+                <button class="account-submit" type="submit">Hesap oluştur <span aria-hidden="true">↗</span></button>
+              </form>
+
+              <form class="account-form" id="account-login-form" role="tabpanel" aria-labelledby="account-login-tab" hidden>
+                <label class="account-field" for="account-login-email">
+                  <span>E-posta</span>
+                  <input id="account-login-email" type="email" autocomplete="email" required />
+                </label>
+                <label class="account-field" for="account-login-password">
+                  <span>Şifre</span>
+                  <input id="account-login-password" type="password" autocomplete="current-password" required />
+                </label>
+                <button class="account-submit" type="submit">Giriş yap <span aria-hidden="true">↗</span></button>
+              </form>
+            </div>
+
+            <div class="account-signed-in" id="account-signed-in" hidden>
+              <span class="account-signed-in-label">Giriş yapılan hesap</span>
+              <strong id="account-user-email"></strong>
+              <button class="account-signout" id="account-signout" type="button">Çıkış yap</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="hakkimizda" aria-labelledby="about-title">
+        <div class="section-wrap">
+          <div class="about-copy">
+            <span class="eyebrow section-eyebrow">BIRFILMDAHA HAKKINDA</span>
+            <h2 id="about-title">İyi hikâyelere <span>bir film daha.</span></h2>
+            <p>BirFilmDaha, izleyecek yeni bir şey arayanlar için hazırlanmış bağımsız bir film ve dizi keşif alanı. Editoryal film seçkimizde özetleri, puanları ve yayın bilgilerini bir araya getiriyoruz; dizi kataloğu TVmaze üzerinden sayfalı olarak yükleniyor.</p>
+            <p>Amacımız doğru hikâyeyi bulmayı kolaylaştırmak: türlere göz at, önerileri filtrele, vizyon takvimini incele ve izlediklerin üzerine sohbet et.</p>
+          </div>
+          <div class="about-highlights" aria-label="BirFilmDaha özellikleri">
+            <article><span>01</span><strong>Keşfet</strong><p>Türüne ve ilgine göre yeni filmler bul.</p></article>
+            <article><span>02</span><strong>Takip et</strong><p>Yaklaşan vizyonları ve yayın bilgilerini incele.</p></article>
+            <article><span>03</span><strong>Paylaş</strong><p>Film sohbetlerinde düşüncelerini paylaş.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="iletisim" aria-labelledby="contact-title">
+        <div class="section-wrap contact-layout">
+          <div class="contact-copy">
+            <span class="eyebrow section-eyebrow">BİZE ULAŞ</span>
+            <h2 id="contact-title">Önerin mi var?<br /><span>Dinliyoruz.</span></h2>
+            <p>Yeni film önerileri, katalog düzeltmeleri veya iş birliği fikirleri için notunu bırak.</p>
+            <p class="contact-setup-note">İletişim formu taslak durumunda; mesajları iletecek e-posta/servis henüz bağlanmadı.</p>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <label for="contact-name">Adın</label>
+            <input id="contact-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Adın" />
+            <label for="contact-email">E-posta</label>
+            <input id="contact-email" name="email" type="email" maxlength="160" autocomplete="email" placeholder="ornek@eposta.com" />
+            <label for="contact-message">Mesajın</label>
+            <textarea id="contact-message" name="message" rows="4" maxlength="1200" placeholder="Önerini veya mesajını yaz..."></textarea>
+            <button type="button" disabled>Mesaj gönderimi yakında</button>
+            <p class="contact-form-status" role="status">Bu taslak form henüz mesaj göndermez.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="movie-dialog" id="movie-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-poster" id="dialog-poster" aria-hidden="true">
+        <img class="dialog-poster-image" id="dialog-poster-image" alt="" />
+        <span class="dialog-poster-title" id="dialog-poster-title"></span>
+      </div>
+      <div class="dialog-content">
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Özeti kapat">×</button>
+        <span class="eyebrow section-eyebrow" id="dialog-type-label">SPOYLERSIZ FİLM ÖZETİ</span>
+        <h2 id="dialog-title"></h2>
+        <div class="dialog-meta" id="dialog-meta"></div>
+        <p class="dialog-summary" id="dialog-summary"></p>
+        <div class="trailer-heading">
+          <span class="eyebrow section-eyebrow" id="trailer-type-label">FİLM FRAGMANI</span>
+          <span class="trailer-status" id="trailer-status">Resmi oynatıcı</span>
+        </div>
+        <div class="trailer-player" id="trailer-player">
+          <button class="trailer-play-button" id="trailer-play-button" type="button" aria-label="Fragmanı oynat">
+            <span aria-hidden="true">▶</span>
+            <span>Fragmanı oynat</span>
+          </button>
+          <a class="trailer-search-link" id="trailer-search-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span aria-hidden="true">↗</span>
+            <span>YouTube'da fragmanı bul</span>
+          </a>
+          <iframe
+            id="trailer-frame"
+            title="Film fragmanı"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <p class="trailer-unavailable" id="trailer-unavailable" hidden>Fragman bulunamadı. YouTube'da arayabilirsin.</p>
+        </div>
+        <div class="dialog-availability"><span id="dialog-platform-label">Yayın platformu</span><strong id="dialog-platform"></strong></div>
+        <div class="people-panel" id="people-panel">
+          <span class="eyebrow section-eyebrow">OYUNCULAR &amp; YÖNETMEN</span>
+          <div class="people-list" id="people-list"></div>
+        </div>
+        <div class="rating-panel">
+          <div class="rating-heading">
+            <span class="eyebrow section-eyebrow">SENİN PUANIN</span>
+            <span id="rating-status" aria-live="polite"></span>
+          </div>
+          <div class="star-rating" id="star-rating" role="radiogroup" aria-label="Film puanı">
+            <button type="button" role="radio" aria-checked="false" data-rating="1">★</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="2">★</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="3">★</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="4">★</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="5">★</button>
+          </div>
+          <form class="movie-review-form" id="movie-review-form">
+            <label for="movie-review-input" class="visually-hidden">Film yorumu</label>
+            <textarea id="movie-review-input" maxlength="300" rows="3" placeholder="Bu film hakkında kısa yorumunu yaz..."></textarea>
+            <button type="submit">Yorumu kaydet <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="movie-review-status" id="movie-review-status" aria-live="polite"></p>
+          <div class="saved-review" id="saved-review" hidden></div>
+        </div>
+        <p class="watch-note" id="trailer-note">Fragmanlar YouTube'dan oynatılır; tam film burada yer almaz. Yayın platformunun katalog bilgisi değişebilir.</p>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><img class="brand-logo" src="birfilmdaha-logo.jpeg" alt="" /><span>BirFilmDaha<span class="brand-period">.</span></span></a>
+      <span>Güzel hikâyeler, doğru zamanda.</span>
+      <a class="footer-link" href="#hakkimizda">Hakkımızda</a>
+      <a class="footer-link" href="#iletisim">İletişim</a>
+      <span class="footer-copy">© 2026 BirFilmDaha</span>
+    </footer>
+    <nav class="mobile-bottom-nav" aria-label="Mobil gezinme">
+      <a href="#kesfet"><span aria-hidden="true">⌂</span><small>Keşfet</small></a>
+      <a href="#filmler"><span aria-hidden="true">⌕</span><small>Ara</small></a>
+      <a href="#oneriler"><span aria-hidden="true">✦</span><small>Öneriler</small></a>
+      <a href="#sohbet"><span aria-hidden="true">◌</span><small>Sohbet</small></a>
+      <a href="#hesap"><span aria-hidden="true">○</span><small>Hesap</small></a>
+    </nav>
+  </body>
+</html>
